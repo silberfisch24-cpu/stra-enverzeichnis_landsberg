@@ -44,7 +44,7 @@ const ANSICHTEN={
 };
 const klein=matchMedia('(max-width:700px)').matches;
 let ansicht='baulast',zeigeGrau=true,ort='',alle=false,wahl=null,probleme=[];
-const wer=(c,b)=>c==='A'||c==='Anlieger'?'Anlieger':(b==='gemischt (Text beachten)'?'Baulastträger (gemischt)':b);
+const wer=(c,b)=>c==='A'||c==='Anlieger'?'Anlieger':c&&c!=='B'&&c!=='Baulastträger'?c:(b==='gemischt (Text beachten)'?'Baulastträger (gemischt)':b);
 
 const m=L.map('k').setView([51.45,12.2],12);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap-Mitwirkende'}).addTo(m);
