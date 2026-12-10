@@ -2,7 +2,8 @@ name: Karte bauen
 on:
   workflow_dispatch:
   push:
-    paths: ["daten/*.pdf", "daten/namensanpassungen.csv", "skripte/**"]
+    branches: [main]
+    paths: ["daten/*.pdf", "daten/namensanpassungen.csv", "daten/rueckmeldungen.csv", "skripte/**"]
 permissions:
   contents: write
 concurrency:
