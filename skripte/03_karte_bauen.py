@@ -245,7 +245,7 @@ def main():
             ft = merkmal(wid, rm["strasse"], rm["ortsteil"], geom[wid], {"baulast": "unklar", "reinigung_fahrbahn": "", "winterdienst": "",
                          "reinigung_gehweg": "", "strassenart": ""}, f'Rückmeldung Nr. {rm["nr"]}: {rm["feststellung"]}', "Rückmeldung", None)
             ft["properties"].update({"rueckmeldung": int(rm["nr"]), "vorschlag": f'Vorschlag OR: Baulast {rm["vorschlag_baulast"]}, '
-                                     f'Reinigung {ZUST[rm["vorschlag_reinigung"]]}, Winterdienst {ZUST[rm["vorschlag_winterdienst"]]}'})
+                                     f'Reinigung {ZUST.get(rm["vorschlag_reinigung"], rm["vorschlag_reinigung"])}, Winterdienst {ZUST.get(rm["vorschlag_winterdienst"], rm["vorschlag_winterdienst"])}'})
             feats.append(ft)
     feats.sort(key=lambda f: ZEICHENREIHE[f["properties"]["baulast"]])  # höherer Rang wird zuletzt gezeichnet, also oben
     (ROOT / "docs").mkdir(exist_ok=True)
@@ -363,7 +363,7 @@ def main():
           "| Nr. | Ortsteil | Straße / Abschnitt | Bezug | Feststellung | Vorschlag Baulast | Reinigung | Winterdienst | Eingang |",
           "|---|---|---|---|---|---|---|---|---|"]
     md += [f'| {r["nr"]} | {r["ortsteil"]} | {r["strasse"]} | {r["bezug"]} | {r["feststellung"]} | {r["vorschlag_baulast"]} | '
-           f'{ZUST[r["vorschlag_reinigung"]]} | {ZUST[r["vorschlag_winterdienst"]]} | {r["eingang"]} |' for r in rueck]
+           f'{ZUST.get(r["vorschlag_reinigung"], r["vorschlag_reinigung"])} | {ZUST.get(r["vorschlag_winterdienst"], r["vorschlag_winterdienst"])} | {r["eingang"]} |' for r in rueck]
     (ROOT / "docs/rueckmeldungen.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     ohne_osm = [(k[0], v["strasse_original"]) for k, v in ohne_osm]
     with open(ROOT / "daten/nicht_zugeordnet.csv", "w", newline="", encoding="utf-8") as f:
