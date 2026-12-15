@@ -360,9 +360,9 @@ def main():
     (ROOT / "docs/offene-strassen.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     md = ["# Rückmeldungen des Ortschaftsrats zum Straßenverzeichnis", "",
           "Wird vom Skript `03_karte_bauen.py` aus `daten/rueckmeldungen.csv` erzeugt. Auf der Karte schwarz = „unklar“.", "",
-          "| Nr. | Ortsteil | Straße / Abschnitt | Bezug | Feststellung | Vorschlag Baulast | Reinigung | Winterdienst | Eingang |",
-          "|---|---|---|---|---|---|---|---|---|"]
-    md += [f'| {r["nr"]} | {r["ortsteil"]} | {r["strasse"]} | {r["bezug"]} | {r["feststellung"]} | {r["vorschlag_baulast"]} | '
+          "| Nr. | Teil | Ortsteil | Straße / Abschnitt | Bezug | Feststellung | Vorschlag Baulast | Reinigung | Winterdienst | Eingang |",
+          "|---|---|---|---|---|---|---|---|---|---|"]
+    md += [f'| {r["nr"]} | {r.get("teil", "")} | {r["ortsteil"]} | {r["strasse"]} | {r["bezug"]} | {r["feststellung"]} | {r["vorschlag_baulast"]} | '
            f'{ZUST.get(r["vorschlag_reinigung"], r["vorschlag_reinigung"])} | {ZUST.get(r["vorschlag_winterdienst"], r["vorschlag_winterdienst"])} | {r["eingang"]} |' for r in rueck]
     (ROOT / "docs/rueckmeldungen.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     ohne_osm = [(k[0], v["strasse_original"]) for k, v in ohne_osm]
